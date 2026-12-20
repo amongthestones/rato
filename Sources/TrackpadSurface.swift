@@ -29,24 +29,27 @@ final class TouchView: UIView {
     private var lastTick = 0.0
     private let leftButton = UIView()
     private let rightButton = UIView()
+    private let seam = UIView()
+    private let divider = UIView()
     private let clickDown = UIImpactFeedbackGenerator(style: .rigid)
     private let clickUp = UIImpactFeedbackGenerator(style: .light)
-
-    private static let surface = UIColor(white: 0.13, alpha: 1)
-    private static let key = UIColor(white: 0.19, alpha: 1)
-    private static let keyPressed = UIColor(white: 0.32, alpha: 1)
 
     init(link: TrackpadLink) {
         super.init(frame: .zero)
         isMultipleTouchEnabled = true
-        backgroundColor = Self.surface
+        backgroundColor = Palette.surface
         isAccessibilityElement = true
         accessibilityLabel = String(localized: "Trackpad")
         accessibilityTraits = .allowsDirectInteraction
         for button in [leftButton, rightButton] {
             button.isUserInteractionEnabled = false
-            button.backgroundColor = Self.key
+            button.backgroundColor = Palette.surface
             addSubview(button)
+        }
+        for line in [seam, divider] {
+            line.isUserInteractionEnabled = false
+            line.backgroundColor = Palette.line
+            addSubview(line)
         }
         engine.onReport = { link.send($0) }
         engine.onButton = { [weak self] isDown in
@@ -59,9 +62,14 @@ final class TouchView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         engine.size = bounds.size
-        let height: CGFloat = showsButtons ? 84 : 0, half = (bounds.width - 2) / 2
+        let height: CGFloat = showsButtons ? 84 : 0, half = bounds.width / 2
         leftButton.frame = CGRect(x: 0, y: bounds.height - height, width: half, height: height)
-        rightButton.frame = CGRect(x: half + 2, y: bounds.height - height, width: half, height: height)
+        rightButton.frame = CGRect(x: half, y: bounds.height - height, width: half, height: height)
+        let top = bounds.height - height
+        seam.frame = CGRect(x: 0, y: top, width: bounds.width, height: 1)
+        divider.frame = CGRect(x: half - 0.5, y: top, width: 1, height: height)
+        seam.isHidden = !showsButtons
+        divider.isHidden = !showsButtons
     }
 
     // MARK: Touches
@@ -73,7 +81,7 @@ final class TouchView: UIView {
             if showsButtons, point.y >= leftButton.frame.minY {
                 let isLeft = point.x < bounds.midX
                 let button = isLeft ? leftButton : rightButton
-                button.backgroundColor = Self.keyPressed
+                button.backgroundColor = Palette.pressed
                 pressedButtons[id] = button
                 engine.buttonDown(id, isLeft ? .primary : .secondary, at: point, time: now)
             } else {
@@ -100,7 +108,7 @@ final class TouchView: UIView {
         var lifted: [ObjectIdentifier] = []
         for id in touches.map(ObjectIdentifier.init) {
             if let button = pressedButtons.removeValue(forKey: id) {
-                if !pressedButtons.values.contains(button) { button.backgroundColor = Self.key }
+                if !pressedButtons.values.contains(button) { button.backgroundColor = Palette.surface }
                 engine.buttonUp(id, time: now)
             } else if let finger = fingers.removeValue(forKey: id) {
                 finger.mark.removeFromSuperlayer()
@@ -139,7 +147,7 @@ final class TouchView: UIView {
         let mark = CALayer()
         mark.bounds = CGRect(x: 0, y: 0, width: 64, height: 64)
         mark.cornerRadius = 32
-        mark.backgroundColor = UIColor(white: 1, alpha: 0.07).cgColor
+        mark.backgroundColor = Palette.finger.resolvedColor(with: traitCollection).cgColor
         mark.position = point
         layer.addSublayer(mark)
         return mark

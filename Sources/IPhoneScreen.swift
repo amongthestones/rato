@@ -21,8 +21,7 @@ struct IPhoneScreen: View {
         }
         .padding(.horizontal, 10)
         .padding(.bottom, 4)
-        .background(.black)
-        .preferredColorScheme(.dark)
+        .background(Color(Palette.page))
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .all)
@@ -47,7 +46,7 @@ struct IPhoneScreen: View {
             .clipShape(.rect(cornerRadius: 32, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 32, style: .continuous)
-                    .strokeBorder(.white.opacity(0.14))
+                    .strokeBorder(Color(Palette.line))
                     .allowsHitTesting(false)
             }
     }
@@ -57,13 +56,13 @@ struct IPhoneScreen: View {
             if link.status == .connected {
                 Text(link.hostName ?? "iPad")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(Palette.quiet))
                     .lineLimit(1)
             }
             Spacer()
             Text(activity)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(Palette.quiet))
                 .accessibilityHidden(true)
             Spacer()
             if link.status == .connected {
@@ -80,7 +79,7 @@ struct IPhoneScreen: View {
                 .frame(width: 44, height: 44)
                 .contentShape(.rect)
         }
-        .foregroundStyle(isOn ? .primary : .secondary)
+        .foregroundStyle(Color(isOn ? Palette.ink : Palette.quiet))
         .accessibilityLabel(label)
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
@@ -94,7 +93,7 @@ struct IPhoneScreen: View {
             mediaButton("Volume down", "speaker.minus.fill", .volumeDown)
             mediaButton("Volume up", "speaker.plus.fill", .volumeUp)
         }
-        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 12))
+        .background(Color(Palette.surface), in: .rect(cornerRadius: 16))
     }
 
     private func mediaButton(_ label: LocalizedStringKey, _ symbol: String, _ key: MediaKey) -> some View {
@@ -159,8 +158,7 @@ struct IPhoneScreen: View {
         } description: {
             Text(text)
         } actions: {
-            actions().buttonStyle(.borderedProminent)
+            actions().buttonStyle(.bordered).controlSize(.large).tint(Color(Palette.ink))
         }
-        .background(.black)
     }
 }
