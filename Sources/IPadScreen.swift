@@ -34,6 +34,14 @@ struct IPadScreen: View {
             }
             .navigationTitle("Rato")
         }
+        #if DEBUG
+        .onAppear {
+            guard ProcessInfo.processInfo.arguments.contains("-demoConnected") else { return }
+            helper.demo()
+            pointerSeen = true
+            clicks = 1
+        }
+        #endif
         .onContinuousHover { phase in
             if case .active = phase { pointerSeen = true }
         }

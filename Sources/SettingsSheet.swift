@@ -120,7 +120,7 @@ struct GesturesView: View {
         List(gestures) { gesture in
             Label {
                 Text(gesture.title)
-                Text(gesture.how).font(.subheadline).foregroundStyle(.secondary)
+                Text(gesture.how).font(.subheadline)
             } icon: {
                 Image(systemName: gesture.symbol)
             }

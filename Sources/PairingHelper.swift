@@ -16,6 +16,10 @@ final class PairingHelper: NSObject, CBCentralManagerDelegate, CBPeripheralDeleg
     @ObservationIgnored private var phone: CBPeripheral?
     @ObservationIgnored private var timeout: Timer?
 
+    #if DEBUG
+    func demo() { step = .paired }
+    #endif
+
     func begin() {
         cancel()
         step = .searching

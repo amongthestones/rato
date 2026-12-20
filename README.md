@@ -47,11 +47,21 @@ App Store Connect name: Rato Trackpad (app 6849890843). Raise `CURRENT_PROJECT_V
 
 Upload with Xcode's Organizer, or with `xcodebuild -exportArchive` and `tools/export.plist`. That file signs with the local Apple Distribution certificate and the "Rato App Store" profile, because the API key can't use Apple's cloud signing.
 
+## App Store page
+
+Texts live in `design/appstore/listing.md`, images in `design/appstore/out` (`shoot.sh` takes the app screens, `render.py` lays them out). Then:
+
+    python3 tools/appstore.py info
+    python3 tools/appstore.py images
+    python3 tools/appstore.py build <number>
+
+None of these submit for review. App Privacy can only be set on the App Store Connect website. Help and privacy page: `rato.md` in among-the-stones, linked from its Workbench only.
+
 ## Good to know
 
 - After any change to `HIDDescriptor.swift`, forget the device on both sides and pair again. iPadOS caches it.
 - Publishing the keyboard service relies on iOS accepting its Bluetooth ID in long form. Apple doesn't document this, so an iOS update could end it. Other App Store apps use the same route.
-- The vendor ID is the placeholder 0xFFFF. Get a real one before a public release.
+- The vendor ID is the placeholder 0xFFFF. Only a Bluetooth SIG member company can get a real one. Removing it is untested and could break pairing.
 - Rato has no typing, but it still has to announce a keyboard: iPadOS ignores a trackpad without one. So the iPad hides its on-screen keyboard while connected; the keyboard button brings it back.
 
 ## Sources

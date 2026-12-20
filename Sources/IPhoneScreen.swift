@@ -25,11 +25,23 @@ struct IPhoneScreen: View {
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .all)
-        .sheet(isPresented: $showsSettings) { SettingsSheet(link: link) }
+        .sheet(isPresented: $showsSettings) {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-demoGestures") {
+                NavigationStack { GesturesView() }
+            } else {
+                SettingsSheet(link: link)
+            }
+            #else
+            SettingsSheet(link: link)
+            #endif
+        }
         .onAppear {
             link.start()
             #if DEBUG
             showsSettings = ProcessInfo.processInfo.arguments.contains("-demoSettings")
+            showsMedia = ProcessInfo.processInfo.arguments.contains("-demoMedia")
+            if ProcessInfo.processInfo.arguments.contains("-demoFingers") { activity = Activity.scrolling.label }
             #endif
         }
         .onChange(of: scenePhase) { _, phase in

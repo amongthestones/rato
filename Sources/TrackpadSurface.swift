@@ -70,6 +70,13 @@ final class TouchView: UIView {
         divider.frame = CGRect(x: half - 0.5, y: top, width: 1, height: height)
         seam.isHidden = !showsButtons
         divider.isHidden = !showsButtons
+        #if DEBUG
+        // For App Store images: the Simulator can't hold two fingers down
+        if ProcessInfo.processInfo.arguments.contains("-demoFingers"), layer.sublayers?.count == 4 {
+            _ = addMark(at: CGPoint(x: bounds.width * 0.4, y: bounds.height * 0.46))
+            _ = addMark(at: CGPoint(x: bounds.width * 0.62, y: bounds.height * 0.42))
+        }
+        #endif
     }
 
     // MARK: Touches
