@@ -1,0 +1,44 @@
+# Next steps
+
+**Parked 2026-12-20.** The app works and the App Store page is filled in. Version 1.0 has not been submitted to Apple.
+
+## Where things stand
+
+| Thing | State |
+|---|---|
+| App | 1.0 (3). 21 tests pass |
+| TestFlight | Builds 1, 2 and 3, internal group "Beta". Build 3 stops opening about 2027-03-20 (90 days) |
+| App Store page | Texts and images in English and Spanish, 4+, free in 175 countries, build 3 attached |
+| App Review | Never submitted. Approval would release it right away |
+| Help and privacy page | Live at amongthestones.com/rato/ and /es/rato/. Linked from the Workbench only, not in the sitemap |
+
+## Not checked on real devices
+
+Jimmy confirmed pointer, scrolling and clicks with a "Swap up and down" switch on. That swap is now built in and the switch is gone.
+
+- Build 3: up is up, clicks work, it reconnects after closing and opening
+- The light and dark look, and the dark icon on the Home Screen
+
+## To submit it one day
+
+1. Try build 3 with the list above. If it has expired, raise the build number and upload again (README, TestFlight).
+2. Set App Privacy on the [App Store Connect website](https://appstoreconnect.apple.com/apps/6849890843/distribution/privacy): "No, we do not collect data", then Publish. The API can't do this.
+3. Run `python3 tools/appstore.py build <number>` if the build changed.
+4. Consider a 30-second video for the reviewer, who needs two devices to see it work.
+5. Submit on the website, only with Jimmy's go-ahead.
+
+## Risks
+
+- **Review:** Rato uses Bluetooth behavior Apple doesn't document. Apple could reject it, or an iOS update could stop it working.
+- **Maker ID:** it is the placeholder 0xFFFF, which isn't meant for public products. Only companies in the Bluetooth SIG get a real one. Jimmy was fine with trying it as it is.
+
+## What we learned
+
+- **Upside-down pointer:** iPadOS counts trackpad Y from the bottom edge. The flip is in `ContactTracker.contact`.
+- **Shaky pointer:** two report clocks and no smoothing. Now one 60 Hz clock and a One Euro filter.
+- **Clicks:** guessing presses from the touch froze the pointer. Rato now makes clicks itself from taps and the two buttons.
+- **Keyboard:** iPadOS ignores a trackpad that comes without a keyboard, so Rato can't drop it.
+- **Pairing:** publishing the services again during the pairing alert breaks pairing. Rato only does it after a real trip to the background.
+- **Look:** the playful ideas (cheese, aluminum, old mouse) were rejected. It stays serious and minimal.
+- **App Store images:** the full Chrome for Testing hung on every page, so `render.py` uses the headless shell.
+- **Screenshots:** debug builds accept `-demoConnected`, `-demoSettings`, `-demoGestures`, `-demoMedia` and `-demoFingers`. Release builds leave them out.

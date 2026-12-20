@@ -2,7 +2,7 @@
 
 Turns an iPhone into a trackpad for an iPad, over Bluetooth. Made for a friend, after sofapad.app. "Rato" is Galician for mouse.
 
-**Status (2026-12-20):** pointer, scrolling and clicks work on a real iPhone and iPad. English and Spanish. 0.1 (2) uploaded to TestFlight, with the minimal light and dark look.
+**Status: parked 2026-12-20.** Pointer, scrolling and clicks work on a real iPhone and iPad. English and Spanish. 1.0 (3) is on TestFlight and the App Store page is filled in, but it was never submitted. See [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## How it works
 
