@@ -1,8 +1,20 @@
 # Rato
 
-Turns an iPhone into a trackpad for an iPad, over Bluetooth. Made for a friend, after sofapad.app. "Rato" is Galician for mouse.
+Turns an iPhone into a trackpad for an iPad, over Bluetooth. "Rato" is Galician for mouse.
 
-**Status: parked 2026-12-20.** Pointer, scrolling and clicks work on a real iPhone and iPad. English and Spanish. 1.0 (3) is on TestFlight and the App Store page is filled in, but it was never submitted. See [NEXT_STEPS.md](NEXT_STEPS.md).
+I made it for my friend Jorge. He had seen Sill and DuoTrackpad, which turn an iPhone into a trackpad for a Mac, and wanted the same for his iPad, since that's the computer he uses.
+
+**Status: parked, open for contributions.** Pointer, scrolling and clicks work on a real iPhone and iPad, in English and Spanish. It isn't on the App Store: version 1.0 got as far as TestFlight and a filled-in App Store page, but was never submitted. [NEXT_STEPS.md](NEXT_STEPS.md) has what's left and what we learned.
+
+## Helping out
+
+Issues and pull requests are welcome. Things that would help most:
+
+- **Testing on your own devices**, especially other iPhone and iPad models and iPadOS versions. The list under "First test on real devices" below is a good start.
+- **Keeping it working** if an iOS update breaks it. Rato depends on Bluetooth behavior Apple doesn't document (see "Good to know").
+- **Translations.** English and Spanish so far; see "Texts".
+
+For anything bigger than a fix, open an issue first so we can talk it through. Rato stays a trackpad, with a serious, minimal look.
 
 ## How it works
 
@@ -21,9 +33,13 @@ The iPhone presents itself as a Bluetooth keyboard with a built-in trackpad and 
 
 ## Run it
 
-    xcodegen generate && open Rato.xcodeproj
+You need [XcodeGen](https://github.com/yonaskolb/XcodeGen), Xcode, and a real iPhone and iPad. The simulator has no Bluetooth.
 
-Choose a real device and run. Edit `project.yml`, not the Xcode project, which is generated.
+1. In `project.yml`, set `DEVELOPMENT_TEAM` to your own team and change the bundle ID `com.amongthestones.rato` to one of yours.
+2. `xcodegen generate && open Rato.xcodeproj`
+3. Choose a real device and run.
+
+Edit `project.yml`, not the Xcode project, which is generated.
 
 ## First test on real devices
 
@@ -38,7 +54,11 @@ Choose a real device and run. Edit `project.yml`, not the Xcode project, which i
 
 English is the key, Spanish lives in `tools/strings.py`. Add a line there for every new text and run `python3 tools/strings.py`. Don't edit the `.xcstrings` files.
 
-## TestFlight
+## Releasing (maintainer only)
+
+These steps use Jimmy's Apple account and an App Store Connect helper that lives outside this repo.
+
+### TestFlight
 
 App Store Connect name: Rato Trackpad (app 6849890843). Raise `CURRENT_PROJECT_VERSION` in `project.yml` for every upload, then:
 
@@ -47,7 +67,7 @@ App Store Connect name: Rato Trackpad (app 6849890843). Raise `CURRENT_PROJECT_V
 
 Upload with Xcode's Organizer, or with `xcodebuild -exportArchive` and `tools/export.plist`. That file signs with the local Apple Distribution certificate and the "Rato App Store" profile, because the API key can't use Apple's cloud signing.
 
-## App Store page
+### App Store page
 
 Texts live in `design/appstore/listing.md`, images in `design/appstore/out` (`shoot.sh` takes the app screens, `render.py` lays them out). Then:
 
@@ -70,3 +90,7 @@ None of these submit for review. App Privacy can only be set on the App Store Co
 - [Clak's notes on CoreBluetooth and HID](https://github.com/sryo/clak/blob/main/docs/corebluetooth-hid-notes.md)
 
 Written from those documents. No code was copied; [darwin-bt-remote](https://github.com/jqssun/darwin-bt-remote) is AGPL, so don't paste from it.
+
+## License
+
+[MIT](LICENSE)
