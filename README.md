@@ -75,7 +75,7 @@ Texts live in `design/appstore/listing.md`, images in `design/appstore/out` (`sh
     python3 tools/appstore.py images
     python3 tools/appstore.py build <number>
 
-None of these submit for review. App Privacy can only be set on the App Store Connect website. Help and privacy page: `rato.md` in among-the-stones, linked from its Workbench only.
+None of these submit for review. App Privacy can only be set on the App Store Connect website. The help and privacy page is gone, so its links in the App Store texts now lead to this repo.
 
 ## Good to know
 

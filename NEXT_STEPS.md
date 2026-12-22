@@ -10,7 +10,7 @@
 | TestFlight | Builds 1, 2 and 3, internal group "Beta". Build 3 stops opening about 2027-03-20 (90 days) |
 | App Store page | Texts and images in English and Spanish, 4+, free in 175 countries, build 3 attached |
 | App Review | Never submitted. Approval would release it right away |
-| Help and privacy page | Live at amongthestones.com/rato/ and /es/rato/. Linked from the Workbench only, not in the sitemap |
+| Help and privacy page | Removed 2026-12-22. amongthestones.com/rato/ and /es/rato/ redirect to the GitHub repo. An App Store release would need a new one |
 
 ## Not checked on real devices
 
