@@ -3,19 +3,14 @@ import SwiftUI
 struct SettingsSheet: View {
     let link: TrackpadLink
     @AppStorage("holdToDrag") private var holdToDrag = true
-    @AppStorage("showsButtons") private var showsButtons = true
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             Form {
                 if link.status == .connected { connected } else { nearby }
-                Section("Trackpad") {
+                Section("Mouse") {
                     NavigationLink { GesturesView() } label: { Label("Gestures", systemImage: "hand.draw") }
-                    Toggle(isOn: $showsButtons) {
-                        Text("Click buttons")
-                        Text("Left and right, along the bottom")
-                    }
                     Toggle(isOn: $holdToDrag) {
                         Text("Hold to drag")
                         Text("Rest a finger, then move it")
@@ -47,7 +42,7 @@ struct SettingsSheet: View {
             LabeledContent { Text("Connected") } label: { Label(link.hostName ?? "iPad", systemImage: "ipad.landscape") }
             Button("Disconnect") { link.disconnect(); dismiss() }
         } footer: {
-            Text("Your iPad hides its keyboard while Rato is connected. To bring it back, tap the keyboard button above the trackpad.")
+            Text("Your iPad hides its keyboard while Rato is connected. To bring it back, tap the keyboard button in the bottom corner.")
         }
     }
 
@@ -106,10 +101,10 @@ struct GesturesView: View {
     }
 
     private let gestures = [
-        Gesture(title: "Click", how: "Tap with one finger.", symbol: "cursorarrow.click"),
-        Gesture(title: "Right click", how: "Tap with two fingers.", symbol: "cursorarrow.click.2"),
-        Gesture(title: "Drag", how: "Rest a finger until you feel a click, then move it.", symbol: "cursorarrow.and.square.on.square.dashed"),
-        Gesture(title: "Scroll", how: "Slide two fingers.", symbol: "arrow.up.and.down"),
+        Gesture(title: "Click", how: "Press the left button, or tap with one finger.", symbol: "cursorarrow.click"),
+        Gesture(title: "Right click", how: "Press the right button, or tap with two fingers.", symbol: "cursorarrow.click.2"),
+        Gesture(title: "Drag", how: "Hold the left button and slide. Or rest a finger until you feel a click, then move it.", symbol: "cursorarrow.and.square.on.square.dashed"),
+        Gesture(title: "Scroll", how: "Roll the wheel, or slide two fingers.", symbol: "arrow.up.and.down"),
         Gesture(title: "Zoom", how: "Pinch with two fingers.", symbol: "plus.magnifyingglass"),
         Gesture(title: "Go Home", how: "Swipe up with three fingers.", symbol: "house"),
         Gesture(title: "See open apps", how: "Swipe up with three fingers and hold.", symbol: "square.on.square"),

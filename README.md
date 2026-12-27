@@ -1,6 +1,6 @@
 # Rato
 
-Turns an iPhone into a trackpad for an iPad, over Bluetooth. "Rato" is Galician for mouse.
+Turns an iPhone into a mouse for an iPad, over Bluetooth. "Rato" is Galician for mouse.
 
 I made it for my friend Jorge. He had seen Sill and DuoTrackpad, which turn an iPhone into a trackpad for a Mac, and wanted the same for his iPad, since that's the computer he uses.
 
@@ -14,11 +14,11 @@ Issues and pull requests are welcome. Things that would help most:
 - **Keeping it working** if an iOS update breaks it. Rato depends on Bluetooth behavior Apple doesn't document (see "Good to know").
 - **Translations.** English and Spanish so far; see "Texts".
 
-For anything bigger than a fix, open an issue first so we can talk it through. Rato stays a trackpad, with a serious, minimal look.
+For anything bigger than a fix, open an issue first so we can talk it through. Rato looks and works like a computer mouse, and stays serious and minimal.
 
 ## How it works
 
-The iPhone presents itself as a Bluetooth keyboard with a built-in trackpad and sends raw finger positions. iPadOS does the pointer, scrolling, pinch and three-finger gestures. Only the iPhone app is needed day to day. The same app on the iPad is a pairing helper and test page, mainly for when both devices share an Apple Account.
+The iPhone presents itself as a Bluetooth keyboard with a built-in trackpad and sends raw finger positions. iPadOS does the pointer, scrolling, pinch and three-finger gestures. On screen it is a mouse: two buttons, a wheel, and a palm that works as a trackpad. Rolling the wheel sends two fingers moving together, so the iPad scrolls and coasts by itself. Only the iPhone app is needed day to day. The same app on the iPad is a pairing helper and test page, mainly for when both devices share an Apple Account.
 
 | File | Job |
 |---|---|
@@ -26,8 +26,10 @@ The iPhone presents itself as a Bluetooth keyboard with a built-in trackpad and 
 | `TouchFrame.swift` | Turns touches into trackpad reports |
 | `TrackpadLink.swift` | iPhone side of Bluetooth |
 | `PairingHelper.swift` | iPad side of pairing |
-| `TrackpadSurface.swift` | Touch area and what it looks like |
-| `TouchEngine.swift` | Taps, clicks, dragging and direction |
+| `MouseShape.swift` | The mouse outline, shared by the app and the icon |
+| `MouseSurface.swift` | Draws the mouse and collects touches |
+| `WheelView.swift` | The scroll wheel |
+| `TouchEngine.swift` | Taps, clicks, dragging and the wheel |
 | `Steadying.swift` | Smoothing |
 | `Palette.swift` | Every color, light and dark |
 
@@ -47,7 +49,8 @@ Edit `project.yml`, not the Xcode project, which is generated.
 2. Unlock the iPad, then choose it in Rato's settings. Tap Pair if asked.
 3. If that fails, run Rato on the iPad too and tap Pair with iPhone.
 4. Check that Settings > General > Trackpad appears on the iPad.
-5. Try: pointer, tap, two-finger scroll, pinch, three fingers up, hold to drag, both click buttons, volume.
+5. Try: pointer, tap, two-finger scroll, pinch, three fingers up, hold to drag, both mouse buttons, volume.
+   Then the wheel: roll it, flick it, touch it to stop, and touch it without rolling (nothing should happen).
 6. Close Rato on the iPhone and open it again. It should reconnect by itself.
 
 ## Texts

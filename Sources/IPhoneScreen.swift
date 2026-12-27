@@ -4,20 +4,18 @@ struct IPhoneScreen: View {
     @State private var link = TrackpadLink()
     @State private var showsMedia = false
     @State private var showsSettings = false
-    @State private var activity = ""
     @AppStorage("holdToDrag") private var holdToDrag = true
-    @AppStorage("showsButtons") private var showsButtons = true
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        VStack(spacing: 8) {
-            topBar.padding(.horizontal, 8)
-            if link.status == .connected {
-                if showsMedia { mediaBar }
-                trackpad
-            } else {
-                notConnected.frame(maxWidth: .infinity, maxHeight: .infinity)
+        VStack(spacing: 10) {
+            GeometryReader { space in
+                mouse
+                    .frame(width: min(space.size.width, space.size.height * MouseShape.widest))
+                    .frame(maxWidth: .infinity)
             }
+            if isConnected, showsMedia { mediaBar }
         }
         .padding(.horizontal, 10)
         .padding(.bottom, 4)
@@ -41,7 +39,6 @@ struct IPhoneScreen: View {
             #if DEBUG
             showsSettings = ProcessInfo.processInfo.arguments.contains("-demoSettings")
             showsMedia = ProcessInfo.processInfo.arguments.contains("-demoMedia")
-            if ProcessInfo.processInfo.arguments.contains("-demoFingers") { activity = Activity.scrolling.label }
             #endif
         }
         .onChange(of: scenePhase) { _, phase in
@@ -53,36 +50,41 @@ struct IPhoneScreen: View {
         }
     }
 
-    private var trackpad: some View {
-        TrackpadSurface(link: link, holdToDrag: holdToDrag, showsButtons: showsButtons, activity: $activity)
-            .clipShape(.rect(cornerRadius: 32, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 32, style: .continuous)
-                    .strokeBorder(Color(Palette.line))
-                    .allowsHitTesting(false)
-            }
+    private var isConnected: Bool { link.status == .connected }
+
+    /// The outline leaves the corners free, so that's where the small buttons go.
+    @ViewBuilder private var mouse: some View {
+        if !isConnected, typeSize.isAccessibilitySize {
+            // Text this large doesn't fit in the palm
+            ScrollView { notConnected.padding(.top, 60) }
+                .overlay(alignment: .topTrailing) { settingsButton }
+        } else {
+            MouseSurface(link: link, isLive: isConnected, holdToDrag: holdToDrag)
+                .overlay { if !isConnected { palmMessage } }
+                .overlay(alignment: .topTrailing) { settingsButton }
+                .overlay(alignment: .bottomLeading) {
+                    if isConnected {
+                        barButton("Show or hide the iPad's keyboard", "keyboard", isOn: false) { link.press(.screenKeyboard) }
+                    }
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    if isConnected { barButton("Media controls", "playpause", isOn: showsMedia) { showsMedia.toggle() } }
+                }
+        }
     }
 
-    private var topBar: some View {
-        HStack(spacing: 4) {
-            if link.status == .connected {
-                Text(link.hostName ?? "iPad")
-                    .font(.subheadline)
-                    .foregroundStyle(Color(Palette.quiet))
-                    .lineLimit(1)
-            }
-            Spacer()
-            Text(activity)
-                .font(.subheadline)
-                .foregroundStyle(Color(Palette.quiet))
-                .accessibilityHidden(true)
-            Spacer()
-            if link.status == .connected {
-                barButton("Show or hide the iPad's keyboard", "keyboard", isOn: false) { link.press(.screenKeyboard) }
-                barButton("Media controls", "playpause", isOn: showsMedia) { showsMedia.toggle() }
-            }
-            barButton("Settings", "gearshape", isOn: false) { showsSettings = true }
+    private var palmMessage: some View {
+        GeometryReader { space in
+            let top = MouseShape(frame: CGRect(origin: .zero, size: space.size)).seamY(at: space.size.width / 2)
+            notConnected
+                .padding(.horizontal, 20)
+                .frame(width: space.size.width, height: (space.size.height - top) * 0.88)
+                .offset(y: top)
         }
+    }
+
+    private var settingsButton: some View {
+        barButton("Settings", "gearshape", isOn: false) { showsSettings = true }
     }
 
     private func barButton(_ label: LocalizedStringKey, _ symbol: String, isOn: Bool, action: @escaping () -> Void) -> some View {

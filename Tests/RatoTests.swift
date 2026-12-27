@@ -228,6 +228,96 @@ final class RatoTests: XCTestCase {
         XCTAssertEqual(run.touching.last, 0)
     }
 
+    func testDraggingWithTheFingerThatPressesTheButton() {
+        let run = Run()
+        let start = CGPoint(x: 100, y: 200)
+        run.engine.buttonDown(9, .primary, at: start, time: run.now)
+        run.tick([9: CGPoint(x: 102, y: 201)], count: 10)
+        XCTAssertEqual(Set(run.frames.map { $0.contacts[0]!.x }).count, 1, "a plain click must not move the pointer")
+        run.drag([9: start], dx: 100)
+        XCTAssertGreaterThan(run.frames.last!.contacts[0]!.x, run.frames[0].contacts[0]!.x + 300)
+        XCTAssertTrue(run.frames.allSatisfy { $0.buttons == 1 })
+        run.engine.buttonUp(9, time: run.now)
+        XCTAssertEqual(run.frames.last?.buttons, 0)
+        XCTAssertEqual(run.touching.last, 0)
+        XCTAssertFalse(run.engine.needsTicks)
+    }
+
+    // MARK: Wheel
+
+    func testWheelScrollsWithTwoFingers() {
+        let run = Run()
+        let start = CGPoint(x: 200, y: 160)
+        XCTAssertTrue(run.engine.wheelDown(7, at: start, time: run.now))
+        run.drag([7: start], dy: -80)
+        XCTAssertTrue(run.touching.allSatisfy { $0 == 2 })
+        let first = run.frames.first!.contacts, last = run.frames.last!.contacts
+        XCTAssertGreaterThan(last[0]!.y, first[0]!.y + 200)
+        XCTAssertEqual(last[0]!.y, last[1]!.y)
+        XCTAssertEqual(last[0]!.x, first[0]!.x)
+        run.engine.wheelUp(7, cancelled: false, time: run.now)
+        XCTAssertEqual(run.frames.last?.contacts[0]?.confident, true)
+        XCTAssertTrue(run.frames.allSatisfy { $0.buttons == 0 })
+        XCTAssertFalse(run.engine.needsTicks)
+    }
+
+    func testTouchingTheWheelIsNotARightClick() {
+        let run = Run()
+        _ = run.engine.wheelDown(7, at: CGPoint(x: 200, y: 160), time: run.now)
+        run.tick([7: CGPoint(x: 201, y: 161)], count: 4)
+        run.engine.wheelUp(7, cancelled: false, time: run.now)
+        XCTAssertEqual(run.frames.last?.contacts[0]?.confident, false)
+        XCTAssertEqual(run.frames.last?.contacts[1]?.confident, false)
+    }
+
+    func testClickWorksWithAFingerRestingOnTheWheel() {
+        let run = Run()
+        _ = run.engine.wheelDown(7, at: CGPoint(x: 200, y: 160), time: run.now)
+        run.tick(count: 3)
+        run.engine.buttonDown(9, .primary, at: CGPoint(x: 100, y: 200), time: run.now)
+        XCTAssertEqual(run.frames.last?.buttons, 1)
+        XCTAssertEqual(run.touching.last, 1)
+        run.engine.buttonUp(9, time: run.now)
+        run.engine.wheelUp(7, cancelled: false, time: run.now)
+        XCTAssertEqual(run.touching.last, 0)
+        XCTAssertFalse(run.engine.needsTicks)
+    }
+
+    func testPointerFingerWaitsForTheWheel() {
+        let run = Run()
+        let palm = CGPoint(x: 200, y: 600), wheel = CGPoint(x: 200, y: 160)
+        run.down(1, 200, 600)
+        run.drag([1: palm], dx: 40)
+        _ = run.engine.wheelDown(7, at: wheel, time: run.now)
+        let before = run.frames.count
+        run.drag([1: palm, 7: wheel], dy: 30)
+        XCTAssertTrue(run.touching[before...].allSatisfy { $0 == 2 }, "three fingers would switch apps")
+        run.engine.wheelUp(7, cancelled: false, time: run.now)
+        run.tick([1: palm])
+        XCTAssertEqual(run.touching.last, 1)
+        run.up(1)
+        XCTAssertEqual(run.touching.last, 0)
+        XCTAssertTrue(run.frames.allSatisfy { $0.buttons == 0 })
+    }
+
+    func testAFingerRestingDuringAScrollDoesNotStartADrag() {
+        let run = Run()
+        let palm = CGPoint(x: 200, y: 600), wheel = CGPoint(x: 200, y: 160)
+        run.down(1, 200, 600)
+        _ = run.engine.wheelDown(7, at: wheel, time: run.now)
+        run.tick([1: palm, 7: wheel], count: 40)
+        run.engine.wheelUp(7, cancelled: false, time: run.now)
+        run.tick([1: palm], count: 40)
+        run.up(1)
+        XCTAssertTrue(run.frames.allSatisfy { $0.buttons == 0 })
+    }
+
+    func testWheelIsIgnoredDuringADrag() {
+        let run = Run()
+        run.engine.buttonDown(9, .primary, at: CGPoint(x: 100, y: 200), time: run.now)
+        XCTAssertFalse(run.engine.wheelDown(7, at: CGPoint(x: 200, y: 160), time: run.now))
+    }
+
     func testUpOnTheIPhoneIsUpOnTheIPad() {
         let run = Run()
         run.down(1, 100, 500)

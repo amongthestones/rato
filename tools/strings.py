@@ -2,14 +2,10 @@
 import json
 
 ES = {
-    # Trackpad
-    "Trackpad": "Trackpad",
-    "Moving": "Moviendo",
-    "Scrolling": "Desplazando",
-    "Gesture": "Gesto",
+    # Mouse
+    "Mouse": "Ratón",
     "Click": "Clic",
     "Right click": "Clic derecho",
-    "Dragging": "Arrastrando",
     "Show or hide the iPad's keyboard": "Mostrar u ocultar el teclado del iPad",
     "Media controls": "Controles multimedia",
     "Settings": "Ajustes",
@@ -45,12 +41,10 @@ ES = {
     "Done": "OK",
     "Connected": "Conectado",
     "Disconnect": "Desconectar",
-    "Your iPad hides its keyboard while Rato is connected. To bring it back, tap the keyboard button above the trackpad.": "El iPad oculta su teclado mientras Rato está conectado. Para recuperarlo, toca el botón del teclado que hay encima del trackpad.",
+    "Your iPad hides its keyboard while Rato is connected. To bring it back, tap the keyboard button in the bottom corner.": "El iPad oculta su teclado mientras Rato está conectado. Para recuperarlo, toca el botón del teclado, en la esquina de abajo.",
     "Your iPad": "Tu iPad",
     "Looking for your iPad": "Buscando tu iPad",
     "Can't find your iPad?": "¿No encuentras tu iPad?",
-    "Click buttons": "Botones de clic",
-    "Left and right, along the bottom": "Izquierdo y derecho, en la parte de abajo",
     "Hold to drag": "Mantener para arrastrar",
     "Rest a finger, then move it": "Deja un dedo quieto y luego muévelo",
     "Pointer speed": "Velocidad del puntero",
@@ -66,12 +60,12 @@ ES = {
     "If you gave your iPad its own name, it may be in this list.": "Si le pusiste otro nombre a tu iPad, puede que esté en esta lista.",
     # Gestures
     "Gestures": "Gestos",
-    "Tap with one finger.": "Toca con un dedo.",
-    "Tap with two fingers.": "Toca con dos dedos.",
+    "Press the left button, or tap with one finger.": "Pulsa el botón izquierdo o toca con un dedo.",
+    "Press the right button, or tap with two fingers.": "Pulsa el botón derecho o toca con dos dedos.",
     "Drag": "Arrastrar",
-    "Rest a finger until you feel a click, then move it.": "Deja un dedo quieto hasta que notes un clic y luego muévelo.",
+    "Hold the left button and slide. Or rest a finger until you feel a click, then move it.": "Mantén pulsado el botón izquierdo y desliza. O deja un dedo quieto hasta que notes un clic y luego muévelo.",
     "Scroll": "Desplazarse",
-    "Slide two fingers.": "Desliza dos dedos.",
+    "Roll the wheel, or slide two fingers.": "Gira la rueda o desliza dos dedos.",
     "Zoom": "Zoom",
     "Pinch with two fingers.": "Pellizca con dos dedos.",
     "Go Home": "Ir a la pantalla de inicio",
@@ -104,8 +98,8 @@ ES = {
     "The iPad sees the iPhone but not Rato. Close Rato on the iPhone, open it again, and try again.": "El iPad ve el iPhone, pero no Rato. Cierra Rato en el iPhone, vuelve a abrirlo e inténtalo de nuevo.",
     "Pairing didn't finish. In Settings > Bluetooth, forget this iPhone if it's listed, then try again.": "El enlace no se ha completado. En Ajustes > Bluetooth, olvida este iPhone si aparece e inténtalo de nuevo.",
 }
-BLUETOOTH = ("Rato uses Bluetooth so your iPhone can act as a trackpad for your iPad.",
-             "Rato usa el Bluetooth para que tu iPhone funcione como trackpad de tu iPad.")
+BLUETOOTH = ("Rato uses Bluetooth so your iPhone can act as a mouse for your iPad.",
+             "Rato usa el Bluetooth para que tu iPhone funcione como ratón de tu iPad.")
 
 
 def unit(value):

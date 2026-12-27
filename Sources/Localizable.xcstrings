@@ -111,17 +111,6 @@
         }
       }
     },
-    "Click buttons": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Botones de clic"
-          }
-        }
-      }
-    },
     "Click here": {
       "extractionState": "manual",
       "localizations": {
@@ -243,17 +232,6 @@
         }
       }
     },
-    "Dragging": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrastrando"
-          }
-        }
-      }
-    },
     "Forget This iPad": {
       "extractionState": "manual",
       "localizations": {
@@ -261,17 +239,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Olvidar este iPad"
-          }
-        }
-      }
-    },
-    "Gesture": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gesto"
           }
         }
       }
@@ -294,6 +261,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ir a la pantalla de inicio"
+          }
+        }
+      }
+    },
+    "Hold the left button and slide. Or rest a finger until you feel a click, then move it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén pulsado el botón izquierdo y desliza. O deja un dedo quieto hasta que notes un clic y luego muévelo."
           }
         }
       }
@@ -375,17 +353,6 @@
         }
       }
     },
-    "Left and right, along the bottom": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Izquierdo y derecho, en la parte de abajo"
-          }
-        }
-      }
-    },
     "Looking for %@": {
       "extractionState": "manual",
       "localizations": {
@@ -430,6 +397,17 @@
         }
       }
     },
+    "Mouse": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratón"
+          }
+        }
+      }
+    },
     "Move a finger on your iPhone": {
       "extractionState": "manual",
       "localizations": {
@@ -437,17 +415,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mueve un dedo en el iPhone"
-          }
-        }
-      }
-    },
-    "Moving": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moviendo"
           }
         }
       }
@@ -639,6 +606,28 @@
         }
       }
     },
+    "Press the left button, or tap with one finger.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa el botón izquierdo o toca con un dedo."
+          }
+        }
+      }
+    },
+    "Press the right button, or tap with two fingers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa el botón derecho o toca con dos dedos."
+          }
+        }
+      }
+    },
     "Previous track": {
       "extractionState": "manual",
       "localizations": {
@@ -694,17 +683,6 @@
         }
       }
     },
-    "Rest a finger until you feel a click, then move it.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deja un dedo quieto hasta que notes un clic y luego muévelo."
-          }
-        }
-      }
-    },
     "Rest a finger, then move it": {
       "extractionState": "manual",
       "localizations": {
@@ -727,6 +705,17 @@
         }
       }
     },
+    "Roll the wheel, or slide two fingers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gira la rueda o desliza dos dedos."
+          }
+        }
+      }
+    },
     "Scroll": {
       "extractionState": "manual",
       "localizations": {
@@ -734,17 +723,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desplazarse"
-          }
-        }
-      }
-    },
-    "Scrolling": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desplazando"
           }
         }
       }
@@ -778,17 +756,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar u ocultar el teclado del iPad"
-          }
-        }
-      }
-    },
-    "Slide two fingers.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desliza dos dedos."
           }
         }
       }
@@ -837,28 +804,6 @@
         }
       }
     },
-    "Tap with one finger.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca con un dedo."
-          }
-        }
-      }
-    },
-    "Tap with two fingers.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca con dos dedos."
-          }
-        }
-      }
-    },
     "The connection dropped. Try again.": {
       "extractionState": "manual",
       "localizations": {
@@ -899,17 +844,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Este dispositivo no tiene un Bluetooth que Rato pueda usar."
-          }
-        }
-      }
-    },
-    "Trackpad": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trackpad"
           }
         }
       }
@@ -1035,13 +969,13 @@
         }
       }
     },
-    "Your iPad hides its keyboard while Rato is connected. To bring it back, tap the keyboard button above the trackpad.": {
+    "Your iPad hides its keyboard while Rato is connected. To bring it back, tap the keyboard button in the bottom corner.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El iPad oculta su teclado mientras Rato está conectado. Para recuperarlo, toca el botón del teclado que hay encima del trackpad."
+            "value": "El iPad oculta su teclado mientras Rato está conectado. Para recuperarlo, toca el botón del teclado, en la esquina de abajo."
           }
         }
       }

@@ -8,7 +8,7 @@ settings:
     DEVELOPMENT_TEAM: NMS9BRYX9R
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "3"
+    CURRENT_PROJECT_VERSION: "4"
 targets:
   Rato:
     type: application
@@ -25,11 +25,11 @@ targets:
         CFBundleDisplayName: Rato
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSBluetoothAlwaysUsageDescription: Rato uses Bluetooth so your iPhone can act as a trackpad for your iPad.
+        NSBluetoothAlwaysUsageDescription: Rato uses Bluetooth so your iPhone can act as a mouse for your iPad.
         UIBackgroundModes: [bluetooth-peripheral]
         UILaunchScreen: {}
         ITSAppUsesNonExemptEncryption: false
-        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
   RatoTests:
     type: bundle.unit-test

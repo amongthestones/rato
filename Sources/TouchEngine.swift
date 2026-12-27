@@ -1,21 +1,5 @@
 import Foundation
 
-enum Activity {
-    case idle, moving, scrolling, gesture, click, secondaryClick, dragging
-
-    var label: String {
-        switch self {
-        case .idle: ""
-        case .moving: String(localized: "Moving")
-        case .scrolling: String(localized: "Scrolling")
-        case .gesture: String(localized: "Gesture")
-        case .click: String(localized: "Click")
-        case .secondaryClick: String(localized: "Right click")
-        case .dragging: String(localized: "Dragging")
-        }
-    }
-}
-
 /// Turns fingers into trackpad reports. Rato makes the clicks itself, so they work whatever the
 /// iPad's Tap to Click setting is. Movement and gestures go through for iPadOS to interpret.
 final class TouchEngine<ID: Hashable> {
@@ -26,9 +10,8 @@ final class TouchEngine<ID: Hashable> {
 
     var onReport: (TouchFrame) -> Void = { _ in }
     var onButton: (_ isDown: Bool) -> Void = { _ in }
-    var onActivity: (Activity) -> Void = { _ in }
 
-    private enum Contact: Hashable { case finger(ID), click }
+    private enum Contact: Hashable { case finger(ID), click, wheelLeft, wheelRight }
 
     private var tracker = ContactTracker<Contact>()
     private var fingers: [ID: SteadyPoint] = [:]
@@ -38,15 +21,17 @@ final class TouchEngine<ID: Hashable> {
     private var isReporting = false
     private var heldButtons: [ID: Button] = [:]
     private var isHoldDragging = false
+    /// The finger pressing a button, which can also slide to drag.
+    private var press: (id: ID, point: SteadyPoint)?
+    private var wheel: (id: ID, start: CGPoint, point: SteadyPoint)?
     private var clickEnds: TimeInterval?
-    private var activity = Activity.idle { didSet { if activity != oldValue { onActivity(activity) } } }
 
     /// Long enough for a tap, short enough that a resting finger reaches the iPad and stops a scroll.
     private static var tapLimit: Double { 0.2 }
     private static var clickLength: Double { 0.05 }
     private static var holdDelay: Double { 0.4 }
 
-    var needsTicks: Bool { !fingers.isEmpty || clickEnds != nil || !heldButtons.isEmpty }
+    var needsTicks: Bool { !fingers.isEmpty || clickEnds != nil || !heldButtons.isEmpty || wheel != nil }
 
     // MARK: Input
 
@@ -60,6 +45,7 @@ final class TouchEngine<ID: Hashable> {
         }
         fingers[id] = SteadyPoint(point)
         mostFingers = max(mostFingers, fingers.count)
+        guard wheel == nil else { return }
         if isReporting {
             add(id)
             report(time)
@@ -81,41 +67,87 @@ final class TouchEngine<ID: Hashable> {
             }
             lift(lifted.map(Contact.finger), time, cancelled: cancelled)
         }
-        guard fingers.isEmpty else { return }
+        guard fingers.isEmpty, wheel == nil else { return }
         let isTap = !isReporting && !cancelled && time - landed < Self.tapLimit + 0.05
         isReporting = false
         if isTap { click(mostFingers == 2 ? .secondary : .primary, at: last, time) }
-        else if heldButtons.isEmpty { activity = .idle }
     }
 
-    /// One of the two buttons along the bottom edge.
+    /// One of the two mouse buttons.
     func buttonDown(_ id: ID, _ button: Button, at point: CGPoint, time: TimeInterval) {
         finishClick(time)
+        // A finger resting on the wheel must not get in the way of a click
+        if let wheel { wheelUp(wheel.id, cancelled: true, time: time) }
         heldButtons[id] = button
         setButton(button, down: true)
         if fingers.isEmpty {
-            if !tracker.contains(.click) { tracker.down(.click, at: point, in: size) }
+            if !tracker.contains(.click) {
+                tracker.down(.click, at: point, in: size)
+                press = (id, SteadyPoint(point))
+            }
             report(time)
         } else if isReporting {
             report(time)
         } else {
             startReporting(time)
         }
-        activity = button == .primary ? .click : .secondaryClick
     }
 
     func buttonUp(_ id: ID, time: TimeInterval) {
         guard let button = heldButtons.removeValue(forKey: id) else { return }
+        if press?.id == id { press = nil }
         if !heldButtons.values.contains(button) { setButton(button, down: false) }
         if heldButtons.isEmpty, tracker.contains(.click) { lift([.click], time) } else { report(time) }
-        if fingers.isEmpty { activity = .idle }
+    }
+
+    /// The iPad gets two fingers moving together, so it scrolls and coasts as it does on a trackpad.
+    /// Returns false while something is being dragged.
+    func wheelDown(_ id: ID, at point: CGPoint, time: TimeInterval) -> Bool {
+        finishClick(time)
+        guard wheel == nil, tracker.buttons == 0 else { return false }
+        if isReporting { lift(fingers.keys.map(Contact.finger), time, cancelled: true) }
+        isReporting = false
+        wheel = (id, point, SteadyPoint(point))
+        // At once, because resting a finger on the wheel stops a scroll that is still coasting
+        tracker.down(.wheelLeft, at: wheelContact(-1), in: size)
+        tracker.down(.wheelRight, at: wheelContact(1), in: size)
+        report(time)
+        return true
+    }
+
+    func wheelUp(_ id: ID, cancelled: Bool, time: TimeInterval) {
+        guard let wheel, wheel.id == id else { return }
+        self.wheel = nil
+        // Without movement the iPad would take it for a two-finger tap, which is a right click
+        lift([.wheelLeft, .wheelRight], time, cancelled: cancelled || wheel.point.isHeld)
+        guard !fingers.isEmpty else { return }
+        // A finger that rested on the palm meanwhile must not turn into a hold to drag
+        fingers.keys.forEach { fingers[$0]?.letGo() }
+        startReporting(time)
+    }
+
+    private func wheelContact(_ side: Double) -> CGPoint {
+        let rolled = wheel.map { $0.point.output.y - $0.start.y } ?? 0
+        return CGPoint(x: size.width / 2 + side * 50, y: size.height / 2 + rolled)
     }
 
     /// Once per frame, with the latest finger positions.
     func tick(_ positions: [ID: CGPoint], time: TimeInterval, dt: Double) {
         if let clickEnds, time >= clickEnds { finishClick(time) }
-        guard !fingers.isEmpty else { return }
         for (id, point) in positions { fingers[id]?.update(point, dt: dt) }
+        if let id = wheel?.id {
+            if let point = positions[id] { wheel?.point.update(point, dt: dt) }
+            tracker.move(.wheelLeft, to: wheelContact(-1), in: size)
+            tracker.move(.wheelRight, to: wheelContact(1), in: size)
+            report(time)
+            return
+        }
+        if fingers.isEmpty, let id = press?.id, let point = positions[id], tracker.contains(.click) {
+            press?.point.update(point, dt: dt)
+            if let press { tracker.move(.click, to: press.point.output, in: size) }
+            report(time)
+        }
+        guard !fingers.isEmpty else { return }
 
         if !isReporting {
             guard time - landed >= Self.tapLimit || fingers.values.contains(where: { !$0.isHeld }) else { return }
@@ -132,7 +164,6 @@ final class TouchEngine<ID: Hashable> {
         if fingers.count > 1 { fingers.keys.forEach { fingers[$0]?.letGo() } }
         for (id, finger) in fingers { tracker.move(.finger(id), to: finger.output, in: size) }
         report(time)
-        updateActivity()
     }
 
     // MARK: Reports
@@ -142,7 +173,6 @@ final class TouchEngine<ID: Hashable> {
         if fingers.count > 1 { fingers.keys.forEach { fingers[$0]?.letGo() } }
         fingers.keys.forEach(add)
         report(time)
-        updateActivity()
     }
 
     private func add(_ id: ID) {
@@ -156,15 +186,6 @@ final class TouchEngine<ID: Hashable> {
         if let frame = tracker.up(contacts, cancelled: cancelled, at: clock.stamp(time)) { onReport(frame) }
     }
 
-    private func updateActivity() {
-        if tracker.buttons != 0 {
-            if fingers.values.contains(where: { !$0.isHeld }) { activity = .dragging }
-            else { activity = tracker.buttons == Button.secondary.rawValue ? .secondaryClick : .click }
-        } else {
-            activity = fingers.count == 1 ? .moving : fingers.count == 2 ? .scrolling : .gesture
-        }
-    }
-
     // MARK: Clicks
 
     private func click(_ button: Button, at point: CGPoint, _ time: TimeInterval) {
@@ -172,7 +193,6 @@ final class TouchEngine<ID: Hashable> {
         setButton(button, down: true)
         report(time)
         clickEnds = time + Self.clickLength
-        activity = button == .primary ? .click : .secondaryClick
     }
 
     private func finishClick(_ time: TimeInterval) {
