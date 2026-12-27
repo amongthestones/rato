@@ -4,7 +4,7 @@ Turns an iPhone into a mouse for an iPad, over Bluetooth. "Rato" is Galician for
 
 I made it for my friend Jorge. He had seen Sill and DuoTrackpad, which turn an iPhone into a trackpad for a Mac, and wanted the same for his iPad, since that's the computer he uses.
 
-**Status: parked, open for contributions.** Pointer, scrolling and clicks work on a real iPhone and iPad, in English and Spanish. It isn't on the App Store: version 1.0 got as far as TestFlight and a filled-in App Store page, but was never submitted. [NEXT_STEPS.md](NEXT_STEPS.md) has what's left and what we learned.
+**Status: made for a friend, open for contributions.** Pointer, scrolling and clicks work on a real iPhone and iPad, in English and Spanish. It isn't on the App Store, and there are no plans to put it there. [NEXT_STEPS.md](NEXT_STEPS.md) has what's left and what we learned.
 
 ## Helping out
 

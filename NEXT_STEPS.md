@@ -1,6 +1,6 @@
 # Next steps
 
-**Parked 2026-12-20.** The app works and the App Store page is filled in. Version 1.0 has not been submitted to Apple.
+**Finished for its purpose, 2026-12-27.** Rato is for Jorge, through TestFlight. It is not going on the App Store. The notes on submitting it stay below in case that ever changes.
 
 ## Where things stand
 
@@ -12,11 +12,11 @@
 | App Review | Never submitted. Approval would release it right away |
 | Help and privacy page | Removed 2026-12-22. amongthestones.com/rato/ and /es/rato/ redirect to the GitHub repo. An App Store release would need a new one |
 
-## Mouse redesign (2026-12-27, branch `mouse`)
+## Mouse redesign (2026-12-27)
 
 The icon in TestFlight looked like a trackpad, so the app and icon are now a computer mouse. Still serious and minimal. The Bluetooth side didn't change, so an iPad that is already paired should stay paired. Portrait only, and the "Click buttons" switch is gone. Jimmy tried build 4 on real devices on 2026-12-27 and it works.
 
-Still to do:
+Not planned:
 
 - App Store texts and images still show and describe the trackpad
 - Middle click by pressing the wheel: needs a third button in `HIDDescriptor.swift`, then pairing again. Untested whether iPadOS accepts it
